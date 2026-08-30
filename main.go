@@ -41,7 +41,7 @@ func (c CheckSummary) String() string {
 	if !c.IsValid {
 		status = "INVALID"
 	}
-	return fmt.Sprintf("[%v]\nErrors: %v\nTotal columns: %v\nTotal rows: %v", status, c.ErrosCount, c.TotalColumns, c.TotalRows)
+	return fmt.Sprintf("[%v]\nErrors        : %v\nTotal columns : %v\nTotal rows    : %v", status, c.ErrosCount, c.TotalColumns, c.TotalRows)
 }
 
 // JSON converts CheckSumary into a JSON string
@@ -79,6 +79,10 @@ func main() {
 
 	if args.Summary && args.SummaryJSON {
 		log.Fatalln("You cannot use both output formats (-s and -sj) at the same time")
+	}
+
+	if (args.Summary || args.SummaryJSON) && (args.Quiet || args.Cumulative) {
+		log.Fatalln("The quiet/cumulative modes and summary statistics (-c/-s/-sj and -q) output cannot be used simultaneously")
 	}
 
 	var errors_list strings.Builder
