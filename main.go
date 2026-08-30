@@ -81,7 +81,7 @@ func main() {
 		log.Fatalln("You cannot use both output formats (-s and -sj) at the same time")
 	}
 
-	if (args.Summary || args.SummaryJSON) && (args.Quiet || args.Cumulative) {
+	if (args.Cumulative || args.Summary || args.SummaryJSON) && args.Quiet {
 		log.Fatalln("The quiet/cumulative modes and summary statistics (-c/-s/-sj and -q) output cannot be used simultaneously")
 	}
 
