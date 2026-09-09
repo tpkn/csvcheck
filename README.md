@@ -4,7 +4,7 @@ A simple and fast CLI for checking CSV files for errors.
 ## Usage
 
 ```text
-checkcsv [ -options ] < <file.csv>
+csvcheck [ -options ] < <file.csv>
 ```
 
 
@@ -24,13 +24,13 @@ checkcsv [ -options ] < <file.csv>
 ## Examples
 ```shell
 # List all errors
-checkcsv -c < file.csv
+csvcheck -c < file.csv
 
 # Get check summary as a JSON
-checkcsv -sj < file.csv
+csvcheck -sj < file.csv
 
 # Check gzipped csv file
-zcat "file.csv.gz" | checkcsv && echo "ok" || echo "(!) error"
+zcat "file.csv.gz" | csvcheck && echo "ok" || echo "(!) error"
 ```
 
 

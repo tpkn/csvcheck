@@ -1,16 +1,16 @@
 package main
 
-const Help = `       _               _
-      | |             | |
-   ___| |__   ___  ___| | _____ _____   __
-  / __| '_ \ / _ \/ __| |/ / __/ __\ \ / /
- | (__| | | |  __/ (__|   < (__\__ \\ V /  v%v
-  \___|_| |_|\___|\___|_|\_\___|___/ \_/   https://tpkn.me
+const Help = `                     _               _
+                    | |             | |
+   ___ _____   _____| |__   ___  ___| | __
+  / __/ __\ \ / / __| '_ \ / _ \/ __| |/ /
+ | (__\__ \\ V / (__| | | |  __/ (__|   <  v%v
+  \___|___/ \_/ \___|_| |_|\___|\___|_|\_\ https://tpkn.me
 
 A simple and fast CLI for checking CSV files for errors.
 
 Usage:
-  checkcsv [ -options ] < <file.csv>
+  csvcheck [ -options ] < <file.csv>
 
 Options:
   -c             Collect all csv errors and output the list at the end
@@ -23,11 +23,11 @@ Options:
 
 Examples:
   # List all errors
-  checkcsv -c < file.csv
+  csvcheck -c < file.csv
 
   # Get check summary as a JSON
-  checkcsv -sj < file.csv
+  csvcheck -sj < file.csv
 
   # Check gzipped csv file
-  zcat "file.csv.gz" | checkcsv && echo "ok" || echo "(!) error"
+  zcat "file.csv.gz" | csvcheck && echo "ok" || echo "(!) error"
 `

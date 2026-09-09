@@ -30,7 +30,7 @@ type Args struct {
 // CheckSummary stores verification summary data
 type CheckSummary struct {
 	IsValid      bool `json:"is_valid"`
-	ErrosCount   int  `json:"errors"`
+	ErrorsCount  int  `json:"errors"`
 	TotalRows    int  `json:"rows"`
 	TotalColumns int  `json:"columns"`
 }
@@ -41,7 +41,7 @@ func (c CheckSummary) String() string {
 	if !c.IsValid {
 		status = "INVALID"
 	}
-	return fmt.Sprintf("[%v]\nErrors        : %v\nTotal columns : %v\nTotal rows    : %v", status, c.ErrosCount, c.TotalColumns, c.TotalRows)
+	return fmt.Sprintf("[%v]\nErrors        : %v\nTotal columns : %v\nTotal rows    : %v", status, c.ErrorsCount, c.TotalColumns, c.TotalRows)
 }
 
 // JSON converts CheckSumary into a JSON string
@@ -89,7 +89,7 @@ func main() {
 
 	var summary = CheckSummary{
 		IsValid:      true,
-		ErrosCount:   0,
+		ErrorsCount:  0,
 		TotalRows:    0,
 		TotalColumns: 0,
 	}
@@ -108,7 +108,7 @@ func main() {
 		if err != nil {
 			if args.Summary || args.SummaryJSON {
 				summary.IsValid = false
-				summary.ErrosCount++
+				summary.ErrorsCount++
 			} else {
 				if args.Quiet {
 					os.Exit(1)
