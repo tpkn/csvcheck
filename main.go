@@ -42,11 +42,15 @@ func (c CheckSummary) String() string {
 	status := "VALID"
 	if !c.IsValid {
 		status = "INVALID"
+	} else if c.TotalRows == 0 || c.TotalColumns == 0 {
+		status = "EMPTY"
 	}
 
 	// Color satus when running manually
 	if term.IsTerminal(int(os.Stdout.Fd())) {
 		switch status {
+		case "EMPTY":
+			status = "\x1b[43;30m " + status + " \x1b[0m"
 		case "VALID":
 			status = "\x1b[42;30m " + status + " \x1b[0m"
 		case "INVALID":
@@ -58,7 +62,7 @@ func (c CheckSummary) String() string {
 	fmt.Fprintf(&result, "Status:        %v\n", status)
 	fmt.Fprintf(&result, "Total columns: %v\n", c.TotalColumns)
 	fmt.Fprintf(&result, "Total rows:    %v\n", c.TotalRows)
-	fmt.Fprintf(&result, "Errors:        %v\n", c.ErrorsCount)
+	fmt.Fprintf(&result, "Errors:        %v", c.ErrorsCount)
 
 	return result.String()
 }
