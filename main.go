@@ -10,6 +10,8 @@ import (
 	"os"
 	"strings"
 	"unicode/utf8"
+
+	"golang.org/x/term"
 )
 
 var env = "development"
@@ -41,7 +43,24 @@ func (c CheckSummary) String() string {
 	if !c.IsValid {
 		status = "INVALID"
 	}
-	return fmt.Sprintf("[%v]\nErrors        : %v\nTotal columns : %v\nTotal rows    : %v", status, c.ErrorsCount, c.TotalColumns, c.TotalRows)
+
+	// Color satus when running manually
+	if term.IsTerminal(int(os.Stdout.Fd())) {
+		switch status {
+		case "VALID":
+			status = "\x1b[42;30m " + status + " \x1b[0m"
+		case "INVALID":
+			status = "\x1b[41;30m " + status + " \x1b[0m"
+		}
+	}
+
+	var result strings.Builder
+	fmt.Fprintf(&result, "Status:        %v\n", status)
+	fmt.Fprintf(&result, "Total columns: %v\n", c.TotalColumns)
+	fmt.Fprintf(&result, "Total rows:    %v\n", c.TotalRows)
+	fmt.Fprintf(&result, "Errors:        %v\n", c.ErrorsCount)
+
+	return result.String()
 }
 
 // JSON converts CheckSumary into a JSON string
